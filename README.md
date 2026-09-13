@@ -1,5 +1,10 @@
 # inspect-gspc-scitt
 
+[![CI](https://github.com/CSOAI-ORG/inspect-gspc-scitt/actions/workflows/ci.yml/badge.svg)](https://github.com/CSOAI-ORG/inspect-gspc-scitt/actions/workflows/ci.yml)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![PyPI](https://img.shields.io/pypi/v/inspect-gspc-scitt.svg)](https://pypi.org/project/inspect-gspc-scitt/)
+
 Inspect GSPC scorer with automatic SCITT Transparency Service registration.
 
 Every Inspect eval run produces:
