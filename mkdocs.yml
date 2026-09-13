@@ -1,0 +1,73 @@
+site_name: inspect-gspc-scitt
+site_description: Inspect GSPC scorer with automatic SCITT TS registration — every eval run produces a standards-track attestation
+site_url: https://inspect-gspc-scitt.readthedocs.io
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - navigation.indexes
+    - search.highlight
+    - search.share
+    - search.suggest
+    - content.code.copy
+    - content.code.annotate
+    - toc.follow
+  icon:
+    repo: fontawesome/brands/github
+
+repo_name: CSOAI-ORG/inspect-gspc-scitt
+repo_url: https://github.com/CSOAI-ORG/inspect-gspc-scitt
+edit_uri: edit/main/docs/
+
+nav:
+  - Home: index.md
+  - Getting Started:
+    - Installation: getting-started/installation.md
+    - Quick Start: getting-started/quickstart.md
+  - How It Works:
+    - Architecture: guide/architecture.md
+    - SCITT Integration: guide/scitt-integration.md
+  - API Reference:
+    - Scorer: api/scorer.md
+    - Bridge: api/bridge.md
+    - Metadata: api/metadata.md
+  - Examples:
+    - Basic: examples/basic.md
+    - With Local TS: examples/local-ts.md
+    - With Remote TS: examples/remote-ts.md
+  - About:
+    - License: about/license.md
+    - Changelog: about/changelog.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - md_in_html
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.magiclink
+
+plugins:
+  - search
