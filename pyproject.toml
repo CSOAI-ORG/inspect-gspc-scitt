@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "inspect-gspc-scitt"
+version = "0.1.0"
+description = "Inspect GSPC scorer with automatic SCITT TS registration (RFC 9943)"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "inspect-ai>=0.3.64",
+    "inspect-gspc-scorer>=0.1.0",
+    "csoai-scitt-ts>=0.1.0",
+    "scitt-cose>=0.1.0",
+    "cbor2>=5.6.0",
+    "cryptography>=42.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.entry-points."inspect_ai"]
+inspect_gspc_scitt = "inspect_gspc_scitt._registry"
+
+[tool.hatch.build.targets.wheel]
+packages = ["inspect_gspc_scitt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
