@@ -9,8 +9,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 jobs:
   enable-pages:
@@ -18,22 +16,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Enable Pages on the repository
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
-
-      - name: Verify Pages is now enabled
+        env:
+          GH_TOKEN: ${{ secrets.ORG_ADMIN_PAT }}
         run: |
-          gh api repos/${{ github.repository }}/pages | jq '{enabled: .public, status: .status}'
+          gh api -X POST repos/${{ github.repository }}/pages \
+            -f source.branch=main \
+            -f source.path=/ \
+            -H "Accept: application/vnd.github+json"
+          gh api repos/${{ github.repository }}/pages | jq .
 
       - name: Trigger docs-deploy workflow
-        uses: actions/github-script@v7
-        with:
-          script: |
-            await github.rest.actions.createWorkflowDispatch({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              workflow_id: 'docs-deploy.yml',
-              ref: 'main'
-            });
-            console.log('Triggered docs-deploy.yml workflow');
+        env:
+          GH_TOKEN: ${{ secrets.ORG_ADMIN_PAT }}
+        run: |
+          sleep 5
+          gh workflow run docs-deploy.yml -R "${{ github.repository }}"
