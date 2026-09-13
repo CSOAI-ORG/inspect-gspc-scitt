@@ -15,10 +15,9 @@ from __future__ import annotations
 
 import base64
 import json
-from pathlib import Path
 from typing import Any
 
-from inspect_ai.scorer import Score, Scorer, Target, metric, scorer, mean, stderr
+from inspect_ai.scorer import Score, Scorer, Target, scorer, stderr
 from inspect_ai.solver import TaskState
 
 # Import the base GSPC scoring logic
@@ -28,7 +27,7 @@ from inspect_gspc_scorer.scorer import (
     _composite_score,
     gspc_mean,
 )
-from inspect_gspc_scorer.receipt import sign_receipt, load_or_generate_signing_key
+from inspect_gspc_scorer.receipt import sign_receipt
 
 from .bridge import (
     receipt_to_scitt_statement,
@@ -147,7 +146,7 @@ def gspc_scitt_scorer(
                     elif "error" in reg_result:
                         explanation += f"\n  SCITT: registration failed — {reg_result['error']}"
                     else:
-                        explanation += f"\n  SCITT: statement created (no TS configured)"
+                        explanation += "\n  SCITT: statement created (no TS configured)"
 
             except Exception as e:
                 explanation += f"\n  SCITT: wrapping failed — {e}"
