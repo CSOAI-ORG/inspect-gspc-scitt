@@ -28,10 +28,10 @@ from inspect_gspc_scorer.scorer import (
 )
 
 from .bridge import (
+    CSOAI_ISSUER,
     _load_private_key_pem,
     receipt_to_scitt_statement,
     register_and_receipt,
-    CSOAI_ISSUER,
 )
 
 
@@ -146,7 +146,7 @@ def gspc_scitt_scorer(
                     else:
                         explanation += "\n  SCITT: statement created (no TS configured)"
 
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001
                 explanation += f"\n  SCITT: wrapping failed — {e}"
 
         # 6. Build metadata

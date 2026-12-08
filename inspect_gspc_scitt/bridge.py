@@ -10,7 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 from pathlib import Path
-from typing import Any, Union
+from typing import Any
 
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import (
@@ -18,7 +18,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import (
     Ed25519PublicKey,
 )
 
-PemLike = Union[bytes, str]
+PemLike = bytes | str
 
 # CSOAI SCITT constants
 CSOAI_ISSUER = "did:web:csoai.org#card-attestation-1"
@@ -168,8 +168,8 @@ def register_and_receipt(
 
     if ts_url is not None:
         # Remote TS via HTTP
-        import urllib.request
         import urllib.error
+        import urllib.request
 
         req = urllib.request.Request(
             f"{ts_url}/entries",

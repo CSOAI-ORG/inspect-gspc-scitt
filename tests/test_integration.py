@@ -18,7 +18,6 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import (
 )
 from nacl.signing import SigningKey
 
-
 # ---------------------------------------------------------------------------
 # Fixtures
 # ---------------------------------------------------------------------------
@@ -176,7 +175,10 @@ class TestLocalTSRegistration:
         """Statement registered in local TS produces a verifiable receipt."""
         from csoai_scitt_ts import TransparencyService
 
-        from inspect_gspc_scitt.bridge import receipt_to_scitt_statement, register_and_receipt
+        from inspect_gspc_scitt.bridge import (
+            receipt_to_scitt_statement,
+            register_and_receipt,
+        )
 
         sample_receipt_dict["signer_public_key"] = ed25519_keypair["pk_b64"]
 
@@ -209,7 +211,10 @@ class TestLocalTSRegistration:
         """Each registration increases the tree size."""
         from csoai_scitt_ts import TransparencyService
 
-        from inspect_gspc_scitt.bridge import receipt_to_scitt_statement, register_and_receipt
+        from inspect_gspc_scitt.bridge import (
+            receipt_to_scitt_statement,
+            register_and_receipt,
+        )
 
         ts_sk = Ed25519PrivateKey.generate()
         ts_priv_pem = ts_sk.private_bytes(
