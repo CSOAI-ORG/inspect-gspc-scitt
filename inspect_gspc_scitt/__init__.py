@@ -21,8 +21,8 @@ Usage::
         )
 """
 
-from .scitt_scorer import gspc_scitt_scorer
 from .bridge import receipt_to_scitt_statement, register_and_receipt
+from .scitt_scorer import gspc_scitt_scorer
 
 __all__ = [
     "gspc_scitt_scorer",

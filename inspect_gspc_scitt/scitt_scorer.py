@@ -19,20 +19,18 @@ from typing import Any
 
 from inspect_ai.scorer import Score, Scorer, Target, scorer, stderr
 from inspect_ai.solver import TaskState
-
-# Import the base GSPC scoring logic
+from inspect_gspc_scorer.receipt import sign_receipt
 from inspect_gspc_scorer.scorer import (
     AXES,
-    _score_all_axes,
     _composite_score,
+    _score_all_axes,
     gspc_mean,
 )
-from inspect_gspc_scorer.receipt import sign_receipt
 
 from .bridge import (
+    _load_private_key_pem,
     receipt_to_scitt_statement,
     register_and_receipt,
-    _load_private_key_pem,
     CSOAI_ISSUER,
 )
 
