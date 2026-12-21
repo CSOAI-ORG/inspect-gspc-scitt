@@ -12,13 +12,11 @@ import tempfile
 from pathlib import Path
 
 import pytest
-
+from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import (
     Ed25519PrivateKey,
 )
-from cryptography.hazmat.primitives import serialization
 from nacl.signing import SigningKey
-
 
 # ---------------------------------------------------------------------------
 # Fixtures
@@ -117,6 +115,7 @@ class TestReceiptToSCITTStatement:
     def test_statement_verifiable(self, ed25519_keypair, sample_receipt_dict):
         """The COSE_Sign1 statement can be verified."""
         from scitt_cose import parse_signed_statement
+
         from inspect_gspc_scitt.bridge import receipt_to_scitt_statement
 
         sample_receipt_dict["signer_public_key"] = ed25519_keypair["pk_b64"]
@@ -132,6 +131,7 @@ class TestReceiptToSCITTStatement:
     def test_payload_is_receipt_json(self, ed25519_keypair, sample_receipt_dict):
         """COSE payload contains the receipt's canonical JSON."""
         from scitt_cose import parse_signed_statement
+
         from inspect_gspc_scitt.bridge import receipt_to_scitt_statement
 
         sample_receipt_dict["signer_public_key"] = ed25519_keypair["pk_b64"]
@@ -150,6 +150,7 @@ class TestReceiptToSCITTStatement:
     def test_subject_derived_from_eval_id(self, ed25519_keypair, sample_receipt_dict):
         """CWT subject is the receipt's eval_id."""
         from scitt_cose import parse_signed_statement
+
         from inspect_gspc_scitt.bridge import receipt_to_scitt_statement
 
         sample_receipt_dict["signer_public_key"] = ed25519_keypair["pk_b64"]
@@ -173,7 +174,11 @@ class TestLocalTSRegistration:
     def test_register_and_get_receipt(self, ed25519_keypair, sample_receipt_dict):
         """Statement registered in local TS produces a verifiable receipt."""
         from csoai_scitt_ts import TransparencyService
-        from inspect_gspc_scitt.bridge import receipt_to_scitt_statement, register_and_receipt
+
+        from inspect_gspc_scitt.bridge import (
+            receipt_to_scitt_statement,
+            register_and_receipt,
+        )
 
         sample_receipt_dict["signer_public_key"] = ed25519_keypair["pk_b64"]
 
@@ -205,7 +210,11 @@ class TestLocalTSRegistration:
     def test_multiple_registrations_grow_tree(self, ed25519_keypair, sample_receipt_dict):
         """Each registration increases the tree size."""
         from csoai_scitt_ts import TransparencyService
-        from inspect_gspc_scitt.bridge import receipt_to_scitt_statement, register_and_receipt
+
+        from inspect_gspc_scitt.bridge import (
+            receipt_to_scitt_statement,
+            register_and_receipt,
+        )
 
         ts_sk = Ed25519PrivateKey.generate()
         ts_priv_pem = ts_sk.private_bytes(
@@ -247,11 +256,12 @@ class TestEndToEnd:
         """Score → receipt → SCITT statement → TS registration → receipt → verify."""
         from csoai_scitt_ts import TransparencyService
         from inspect_gspc_scorer.receipt import sign_receipt
+        from scitt_cose import parse_signed_statement
+
         from inspect_gspc_scitt.bridge import (
             receipt_to_scitt_statement,
             register_and_receipt,
         )
-        from scitt_cose import parse_signed_statement
 
         # 1. Sign a GSPC receipt using PyNaCl key
         axes = {
@@ -311,6 +321,7 @@ class TestEndToEnd:
         """The scorer's metadata includes both GSPC and SCITT fields."""
         from csoai_scitt_ts import TransparencyService
         from inspect_gspc_scorer.receipt import sign_receipt
+
         from inspect_gspc_scitt.bridge import (
             receipt_to_scitt_statement,
             register_and_receipt,

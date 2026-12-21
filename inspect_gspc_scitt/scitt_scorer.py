@@ -19,21 +19,19 @@ from typing import Any
 
 from inspect_ai.scorer import Score, Scorer, Target, scorer, stderr
 from inspect_ai.solver import TaskState
-
-# Import the base GSPC scoring logic
+from inspect_gspc_scorer.receipt import sign_receipt
 from inspect_gspc_scorer.scorer import (
     AXES,
-    _score_all_axes,
     _composite_score,
+    _score_all_axes,
     gspc_mean,
 )
-from inspect_gspc_scorer.receipt import sign_receipt
 
 from .bridge import (
+    CSOAI_ISSUER,
+    _load_private_key_pem,
     receipt_to_scitt_statement,
     register_and_receipt,
-    _load_private_key_pem,
-    CSOAI_ISSUER,
 )
 
 
@@ -148,7 +146,7 @@ def gspc_scitt_scorer(
                     else:
                         explanation += "\n  SCITT: statement created (no TS configured)"
 
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001
                 explanation += f"\n  SCITT: wrapping failed — {e}"
 
         # 6. Build metadata
